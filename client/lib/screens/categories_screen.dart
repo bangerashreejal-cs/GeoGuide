@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'theme.dart';
 import 'result_screen.dart';
 import 'favorite_screen.dart';
+import '../for_you_screen.dart';
 
 class CategoriesScreen extends StatelessWidget {
-  const CategoriesScreen({super.key});
+  final double? lat;
+  final double? lng;
+
+  const CategoriesScreen({super.key, this.lat, this.lng});
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +121,26 @@ class CategoriesScreen extends StatelessWidget {
               SizedBox(
                 height: isPhone ? 16 : 20,
               ),
-
+              SizedBox(height: isPhone ? 12 : 16),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.auto_awesome_rounded),
+                  label: const Text('For You'),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ForYouScreen(
+                          lat: lat ?? 19.2183,
+                          lng: lng ?? 73.0867,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              SizedBox(height: isPhone ? 14 : 18),
               // Category grid + workflow
               Expanded(
                 child: Column(
