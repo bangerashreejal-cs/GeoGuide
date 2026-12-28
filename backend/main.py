@@ -100,7 +100,7 @@ def get_for_you(
     device_id: str,
     lat: float,
     lng: float,
-    maxDistance: int = 20000,
+    maxDistance: int = 10000,
     limit: int = 10,
 ):
     events = list(
