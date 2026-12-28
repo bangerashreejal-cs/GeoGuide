@@ -46,7 +46,7 @@ class _CustomLoadingPinState extends State<CustomLoadingPin>
         children: [
           // Your custom asset image
           Image.asset(
-            'assets/images/logo.png', // Make sure this matches your pubspec.yaml path
+            'assets/images/logo.png',
             width: 70,
             height: 70,
           ),

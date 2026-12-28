@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
 import 'theme.dart';
 import 'result_screen.dart';
 import 'favorite_screen.dart';
@@ -127,16 +128,47 @@ class CategoriesScreen extends StatelessWidget {
                 child: OutlinedButton.icon(
                   icon: const Icon(Icons.auto_awesome_rounded),
                   label: const Text('For You'),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => ForYouScreen(
-                          lat: lat ?? 19.2183,
-                          lng: lng ?? 73.0867,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: const Color(0xFF245C52),
+                    side: const BorderSide(
+                      color: Color(0xFF245C52),
+                    ),
+                  ),
+                  onPressed: () async {
+                    try {
+                      final position = await Geolocator.getCurrentPosition(
+                        locationSettings: const LocationSettings(
+                          accuracy: LocationAccuracy.high,
                         ),
-                      ),
-                    );
+                      );
+
+                      debugPrint(
+                        'Opening FYP with LAT: ${position.latitude}, '
+                        'LNG: ${position.longitude}',
+                      );
+
+                      if (!context.mounted) return;
+
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => ForYouScreen(
+                            lat: position.latitude,
+                            lng: position.longitude,
+                          ),
+                        ),
+                      );
+                    } catch (e) {
+                      debugPrint('Could not fetch location: $e');
+
+                      if (!context.mounted) return;
+
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Unable to get your current location.'),
+                        ),
+                      );
+                    }
                   },
                 ),
               ),

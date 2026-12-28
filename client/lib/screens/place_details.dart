@@ -6,6 +6,8 @@ import 'theme.dart';
 import 'formatters.dart';
 import 'map_screen.dart';
 import '../favorite_button.dart';
+import '../api_services.dart';
+import '../device_id.dart';
 
 class PlaceDetails extends StatelessWidget {
   final Map<String, dynamic> place;
@@ -255,10 +257,19 @@ class PlaceDetails extends StatelessWidget {
                       width: double.infinity,
                       child: OutlinedButton.icon(
                         onPressed: () async {
+                          final deviceId = await DeviceIdService.getOrCreate();
+
+                          ApiService.logNavigateEvent(
+                            deviceId: deviceId,
+                            placeId:
+                                (place['_id'] ?? place['id'] ?? '').toString(),
+                            category: (place['category'] ?? '').toString(),
+                          );
+
                           final (lat, lng) = _getCoordinates();
                           final destinationName = Uri.encodeComponent(
-                              place['name'] ?? 'Destination');
-
+                            place['name'] ?? 'Destination',
+                          );
                           final Uri mapUrl = kIsWeb
                               ? Uri.parse(
                                   'https://www.google.com/maps/search/?api=1&query=$lat,$lng')

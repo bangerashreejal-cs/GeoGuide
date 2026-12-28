@@ -249,6 +249,7 @@ class _ResultScreenState extends State<ResultScreen> {
         _showBottomWarning(
           'Unable to reach the server. Showing saved places.',
         );
+        debugPrint('API error: $e');
       }
 
       await _loadFromCacheOrEmpty();
