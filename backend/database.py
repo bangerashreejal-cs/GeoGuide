@@ -17,3 +17,9 @@ print("DEBUG HOST:", client.address)
 db = client["GeoGuide"]
 print("CONNECTED TO DATABASE:", db.name)
 print("COLLECTIONS:", db.list_collection_names())
+events_col = db["events"]
+
+events_col.create_index(
+    "timestamp",
+    expireAfterSeconds=2592000
+)

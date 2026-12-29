@@ -166,6 +166,7 @@ class CategoriesScreen extends StatelessWidget {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Unable to get your current location.'),
+                          backgroundColor: AppColors.primaryTeal,
                         ),
                       );
                     }
